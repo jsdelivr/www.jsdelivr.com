@@ -11,6 +11,9 @@ const config = require('config');
 const Bluebird = require('bluebird');
 const { onExit } = require('signal-exit');
 
+// Validate the trusted proxy configuration before starting cluster workers.
+require('./lib/client-ip');
+
 const serverConfig = config.get('server');
 
 function listen () {

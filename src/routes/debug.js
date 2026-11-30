@@ -2,6 +2,7 @@ const os = require('os');
 const childProcess = require('child_process');
 const config = require('config');
 const Bluebird = require('bluebird');
+const { omit } = require('lodash');
 const version = require('../../package.json').version;
 const serverConfig = config.get('server');
 let commit = 'git not available';
@@ -35,7 +36,7 @@ module.exports.status = async (ctx) => {
 	return Bluebird.delay(delay).then(() => {
 		ctx.set('Cache-Control', `public, max-age=${Number(ctx.params.maxAge) || 0}`);
 		ctx.status = status;
-		ctx.body = ctx.headers;
+		ctx.body = omit(ctx.headers, 'cloudflare-shared-secret');
 
 		if (ctx.params.maxAge === 'none') {
 			ctx.remove('Cache-Control');
