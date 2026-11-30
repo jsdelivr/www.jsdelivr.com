@@ -6,6 +6,8 @@ module.exports = {
 		port: 4400,
 		processes: 1,
 		host: 'https://www.jsdelivr.com',
+		trustedProxies: [],
+		cloudflareSharedSecret: '',
 		blogHost: 'https://jsdelivr-blog.ghost.io',
 		assetsHost: `/assets/${assetsVersion}`,
 		apiDocsHost: 'https://data.jsdelivr.com',

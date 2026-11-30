@@ -29,6 +29,7 @@ const KoaRouter = require('koa-router');
 const koaElasticUtils = require('elastic-apm-utils').koa;
 const proxy = require('./proxy');
 const assetsVersion = require('./lib/assets').version;
+const getIpFromRequest = require('./lib/client-ip');
 
 const serverConfig = config.get('server');
 const stripTrailingSlash = require('./middleware/strip-trailing-slash');
@@ -47,7 +48,11 @@ let router = new KoaRouter();
 app.name = serverConfig.name;
 app.keys = serverConfig.keys;
 app.silent = app.env === 'production';
-app.proxy = true;
+
+app.use(async (ctx, next) => {
+	ctx.request.ip = getIpFromRequest(ctx.req);
+	return next();
+});
 
 /**
  * Set default headers.

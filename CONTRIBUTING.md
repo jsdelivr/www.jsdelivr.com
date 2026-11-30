@@ -55,3 +55,6 @@ module.exports = {
 ```
 
 Additionally, `ELASTIC_APM_SERVER_URL`, `ELASTIC_APM_SECRET_TOKEN`, `ELASTIC_SEARCH_URL` (including user + pass), and `NODE_ENV=production` should be set.
+
+`SERVER_CLOUDFLARE_SHARED_SECRET` enables the website to use a valid `CF-Connecting-IP` when the request carries a matching `Cloudflare-Shared-Secret` header.
+`SERVER_TRUSTED_PROXIES` is a JSON array of additional trusted proxy IPs, CIDRs, or range names. It defaults to `[]`. Loopback and link-local addresses are always trusted.

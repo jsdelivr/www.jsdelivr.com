@@ -2,6 +2,7 @@ const _ = require('lodash');
 const url = require('url');
 const httpProxy = require('http-proxy');
 const headers = require('./lib/headers');
+const getIpFromRequest = require('./lib/client-ip');
 const LinkHeader = require('http-link-header');
 const cookie = require('cookie');
 const Cookie = require('tough-cookie').Cookie;
@@ -129,7 +130,7 @@ module.exports = (proxyTarget, host) => {
 	proxy.on('proxyReq', (proxyReq, req) => {
 		// Only forward standard headers.
 		_.forEach(proxyReq.getHeaders(), (value, key) => {
-			if (!headers.isRequestHeader(key)) {
+			if (key !== 'x-forwarded-for' && !headers.isRequestHeader(key)) {
 				proxyReq.removeHeader(key);
 			}
 		});
@@ -153,8 +154,6 @@ module.exports = (proxyTarget, host) => {
 				} catch { /* possibly invalid cookie sent */ }
 			}).join('; '));
 		}
-
-		proxyReq.setHeader('X-Forwarded-For', req.ip);
 	});
 
 	proxy.on('proxyRes', (proxyRes, req, res) => {
@@ -303,6 +302,11 @@ module.exports = (proxyTarget, host) => {
 			proxy.web(req, res, {
 				target: proxyTarget,
 				changeOrigin: true,
+				// Requests with Expect skip the proxyReq event. An empty array sends no header values.
+				headers: {
+					'cloudflare-shared-secret': [],
+					'x-forwarded-for': getIpFromRequest(req),
+				},
 				protocolRewrite: 'https',
 				cookieDomainRewrite: '',
 				cookiePathRewrite: req.baseUrl,
