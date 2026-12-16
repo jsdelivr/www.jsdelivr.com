@@ -278,7 +278,7 @@ router.use(jsDelivrRouter.routes(), jsDelivrRouter.allowedMethods());
  * All other pages.
  */
 koaElasticUtils.addRoutes(router, [
-	[ '/(.*)', '/(.*)' ],
+	[ '/(.*)' ],
 ], async (ctx) => {
 	let path = ctx.path.startsWith('/_') ? '/_404' : ctx.path;
 	let template = 'pages/' + (path === '/' ? '_index' : path) + '.html';

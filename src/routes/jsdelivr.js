@@ -17,7 +17,7 @@ const router = new KoaRouter();
  * Redirect old URLs #2.
  */
 koaElasticUtils.addRoutes(router, [
-	[ '/projects/:name', '/projects/:name' ],
+	[ '/projects/:name' ],
 ], async (ctx) => {
 	if (Object.hasOwn(legacyMapping, ctx.params.name)) {
 		ctx.status = 301;
@@ -29,9 +29,9 @@ koaElasticUtils.addRoutes(router, [
  * Additional redirects
  */
 koaElasticUtils.addRoutes(router, [
-	[ '/acceptable-use-policy-jsdelivr-net', '/acceptable-use-policy-jsdelivr-net' ],
-	[ '/privacy-policy-jsdelivr-com', '/privacy-policy-jsdelivr-com' ],
-	[ '/privacy-policy-jsdelivr-net', '/privacy-policy-jsdelivr-net' ],
+	[ '/acceptable-use-policy-jsdelivr-net' ],
+	[ '/privacy-policy-jsdelivr-com' ],
+	[ '/privacy-policy-jsdelivr-net' ],
 ], async (ctx) => {
 	ctx.status = 301;
 	return ctx.redirect(`/terms${ctx.path}`);
@@ -55,7 +55,7 @@ koaElasticUtils.addRoutes(router, [ [ '/terms/acceptable-use-policy-jsdelivr-net
 	return ctx.redirect(`/terms/terms-of-use`);
 });
 
-koaElasticUtils.addRoutes(router, [ [ '/discord', '/discord' ] ], async (ctx) => {
+koaElasticUtils.addRoutes(router, [ [ '/discord' ] ], async (ctx) => {
 	ctx.status = 301;
 	return ctx.redirect('https://discord.gg/by8AcrjvRB');
 });
@@ -78,7 +78,7 @@ koaElasticUtils.addRoutes(router, [
  * Sitemap
  */
 koaElasticUtils.addRoutes(router, [
-	[ '/sitemap/:page', '/sitemap/:page' ],
+	[ '/sitemap/:page' ],
 ], sitemap);
 
 /**
@@ -129,7 +129,7 @@ koaElasticUtils.addRoutes(router, [
  * Custom CDN OSS pages.
  */
 koaElasticUtils.addRoutes(router, [
-	[ '/oss-cdn/:name', '/oss-cdn/:name' ],
+	[ '/oss-cdn/:name' ],
 ], async (ctx) => {
 	let name = ctx.params.name;
 
